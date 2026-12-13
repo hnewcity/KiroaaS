@@ -70,6 +70,7 @@ from extensions.profile_arn_autofetch import install_profile_arn_autofetch
 from extensions.control_plane_host import install_control_plane_host_redirect
 from extensions.chat_host_fallback import install_chat_host_fallback
 from extensions.model_id_format import install_model_id_format
+from extensions.model_families import install_model_families
 from extensions.billing_header_strip import install_billing_header_strip
 from extensions.kiro_stream_decoder import install_kiro_stream_decoder
 from extensions.kiro_payload_builder import install_kiro_payload_builder
@@ -82,6 +83,10 @@ from extensions.client_compat import install_client_compat
 # profile-ARN autofetch wrap functions/methods at runtime, so unlike
 # role widening they are insensitive to import/registration order.)
 install_tool_name_aliasing()
+# Normalize Claude families upstream's resolver doesn't list (e.g. fable:
+# claude-fable-5-2 -> claude-fable-5.2). Rebinds module globals at runtime,
+# so it is order-insensitive.
+install_model_families()
 install_cloud_connector()
 install_profile_arn_autofetch()
 install_control_plane_host_redirect()
